@@ -1,21 +1,20 @@
-=== Debloat ===
+=== Debloat - Remove Unused CSS, Optimize JS ===
 Contributors: asadkn
 Tags: speed, performance, uncss, optimize
 Requires at least: 5.0
 Tested up to: 5.8.0
 Requires PHP: 7.0
-Stable tag: 1.0.1
+Stable tag: 1.0.3
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Remove Unused CSS, Optimize CSS, Optimize JS and speed up your site.
 
 == Description ==
-An plugin for Advanced Users to optimize CSS delivery, Remove Unused CSS, Optimize JS Delivery with defer or Delay Load JS. 
-
-It's an Advanced Speed Optimization that's meant for power users who know what they're doing. 
-
+A plugin for Advanced Users to Optimize CSS Delivery, Remove Unused CSS, Optimize JS Delivery with defer or Delay Load JS. 
 The perfect toolkit for improving your Core Web Vitals and overall website performance.
+
+*WARNING:* It's an Advanced speed optimization plugin that's meant for power users who know what they're doing. 
 
 **Features:**
 
@@ -33,7 +32,6 @@ The perfect toolkit for improving your Core Web Vitals and overall website perfo
 * Built-in cache for processing.
 * Compatible with cache plugins (disable their JS and CSS optimizations).
 * API and hooks for theme & plugin authors.
-
 
 == Installation ==
 
