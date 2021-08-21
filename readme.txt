@@ -14,7 +14,7 @@ Remove Unused CSS, Optimize CSS, Optimize JS and speed up your site.
 A plugin for Advanced Users to Optimize CSS Delivery, Remove Unused CSS, Optimize JS Delivery with defer or Delay Load JS. 
 The perfect toolkit for improving your Core Web Vitals and overall website performance.
 
-*WARNING:* It's an Advanced speed optimization plugin that's meant for power users who know what they're doing. 
+WARNING: It's an Advanced speed optimization plugin that's meant for power users who know what they're doing. 
 
 **Features:**
 
@@ -32,6 +32,7 @@ The perfect toolkit for improving your Core Web Vitals and overall website perfo
 * Built-in cache for processing.
 * Compatible with cache plugins (disable their JS and CSS optimizations).
 * API and hooks for theme & plugin authors.
+
 
 == Installation ==
 

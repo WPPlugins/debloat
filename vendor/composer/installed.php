@@ -1,22 +1,22 @@
 <?php return array(
     'root' => array(
-        'pretty_version' => '1.0.3',
-        'version' => '1.0.3.0',
+        'pretty_version' => '1.0.31',
+        'version' => '1.0.31.0',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => '2004711eeb73f5455c06a35fe57427fbfca8e4e6',
+        'reference' => '00139cf6ec64c720dc527bff16988ab192760456',
         'name' => '__root__',
         'dev' => false,
     ),
     'versions' => array(
         '__root__' => array(
-            'pretty_version' => '1.0.3',
-            'version' => '1.0.3.0',
+            'pretty_version' => '1.0.31',
+            'version' => '1.0.31.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => '2004711eeb73f5455c06a35fe57427fbfca8e4e6',
+            'reference' => '00139cf6ec64c720dc527bff16988ab192760456',
             'dev_requirement' => false,
         ),
         'cmb2/cmb2' => array(
