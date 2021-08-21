@@ -1,0 +1,47 @@
+=== Debloat ===
+Contributors: asadkn
+Tags: speed, performance, uncss, optimize
+Requires at least: 5.0
+Tested up to: 5.8.0
+Requires PHP: 7.0
+Stable tag: 1.0.0
+License: GPLv2
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Remove Unused CSS, Optimize CSS, Optimize JS and speed up your site.
+
+== Description ==
+An plugin for Advanced Users to optimize CSS delivery, Remove Unused CSS, Optimize JS Delivery with defer or Delay Load JS. 
+
+It's an Advanced Speed Optimization that's meant for power users who know what they're doing. 
+
+The perfect toolkit for improving your Core Web Vitals and overall website performance.
+
+**Features:**
+
+* Optimize CSS: Fix Render-Blocking.
+* Minify and Inline CSS.
+* Remove Unused CSS (Advanced).
+* Optimize JS: Fix Render-Blocking with defer.
+* Delay Load some JS until user interaction.
+* Adds resource hints for faster Google Fonts.
+* Built-in optimizations for Elementor (free version).
+* Built-in optimizations for WPBakery Page Builder. 
+* Compatible with all themes and plugins.
+* Supports all modern browsers (no IE11 support).
+* Optimized code benchmarked for performance.
+* Built-in cache for processing.
+* Compatible with cache plugins (disable their JS and CSS optimizations).
+* API and hooks for theme & plugin authors.
+
+
+== Installation ==
+
+1. Upload/Install and activate the plugin.
+2. Go to *Settings* > Debloat Optimize, and configure per your requirement.
+3. Clear all caches from any cache plugin you may have active.
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial release.
