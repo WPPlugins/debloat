@@ -11,8 +11,7 @@ namespace Sphere\Debloat;
  * @since   1.0.0
  * 
  * @method static FileSystem  file_system()  Extends \WP_Filesystem_Base
- * @method static ProcessCss process_css()
- * @method static ProcessJs  process_js()
+ * @method static Process process()
  * @method static Options    options()
  * @method static DelayLoad  delay_load()
  * @method static FileCache  file_cache()
@@ -23,7 +22,7 @@ class Plugin
 	/**
 	 * Plugin version
 	 */
-	const VERSION = '1.0.3';
+	const VERSION = '1.1.0';
 
 	public static $instance;
 
@@ -97,7 +96,7 @@ class Plugin
 		 *  It's used ONLY as an admin side dependency and never even
 		 *  loaded on the frontend. Use native WP options API on front.
 		 */
-		if (is_admin()) {
+		if (is_admin() || defined('WP_CLI')) {
 
 			$admin = new Admin;
 			$admin->init();
@@ -111,6 +110,11 @@ class Plugin
 			add_filter('cmb2_meta_box_url', function() {
 				return self::get_instance()->dir_url . 'vendor/cmb2';
 			});
+
+			// WP-CLI commands.
+			if (class_exists('\WP_CLI')) {
+				\WP_CLI::add_command('debloat', '\Sphere\Debloat\WpCli\Commands');
+			}
 		}
 
 		// Utility functions.

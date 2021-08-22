@@ -2,8 +2,12 @@
 
 namespace Sphere\Debloat\Base;
 
+use Sphere\Debloat\Plugin;
+
 /**
  * Base class for scripts and stylesheets.
+ * 
+ * @uses Plugin::file_system()
  * 
  * @author  asadkn
  * @since   1.0.0
@@ -18,8 +22,17 @@ abstract class Asset
 	/**
 	 * @var string
 	 */
+	public $orig_url;
 	public $url;
 	public $minified_url;
+
+	/**
+	 * Whether the asset is local or at a remote URL.
+	 * Note: Defaults to null for lazy init.
+	 *
+	 * @var boolean
+	 */
+	private $is_remote = null;
 
 	/**
 	 * Return URL to get content from. Minified URL if present.
@@ -57,4 +70,22 @@ abstract class Asset
 
 		return $attrs;
     }
+
+	/**
+	 * Whether the asset is on a remote location.
+	 *
+	 * @return boolean
+	 */
+	public function is_remote()
+	{
+		if ($this->is_remote || $this->minified_url) {
+			return true;
+		}
+
+		if ($this->is_remote === null && !Plugin::file_system()->url_to_local($this->url)) {
+			$this->is_remote = true;
+		}
+
+		return $this->is_remote;
+	}
 }

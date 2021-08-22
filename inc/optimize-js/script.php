@@ -57,6 +57,7 @@ class Script extends Asset
 	{
 		$this->id = $id;
 		$this->url = $url;
+		$this->orig_url  = $url;
 		$this->orig_html = $orig_html;
 
 		if (!$this->id) {
@@ -136,9 +137,10 @@ class Script extends Asset
 			$this->attrs['async'] = true;
 		}
 
+		$render_atts = implode(' ', $this->render_attrs($this->attrs));
 		$new_tag = sprintf(
-			'<script %1$s>%2$s</script>',
-			implode(' ', $this->render_attrs($this->attrs)), 
+			'<script%1$s>%2$s</script>',
+			$render_atts ? " $render_atts" : '',
 			!$this->url ? $content : ''
 		);
 

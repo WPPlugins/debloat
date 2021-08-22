@@ -58,14 +58,24 @@ class Stylesheet extends Asset
 	 */
 	public $render_string;
 
+	/**
+	 * Whether the stylesheet is a google fonts link.
+	 *
+	 * @var boolean
+	 */
+	protected $is_google_fonts = false;
+
 	public function __construct(string $id, string $url)
 	{
 		$this->id = $id;
 		$this->url = $url;
+		$this->orig_url = $url;
 
 		if (!$this->id) {
 			$this->id = md5($this->url);
 		}
+
+		$this->is_google_fonts = stripos($this->url, 'fonts.googleapis.com/css') !== false;
 	}
 
 	public function render()
@@ -89,11 +99,6 @@ class Stylesheet extends Asset
 		if ($this->render_type === 'delay') {
 			if ($this->media === 'print') {
 				return '';
-			}
-
-			// It's a Google font, must use preload method.
-			if (strpos($this->url, 'fonts.googleapis.com') !== false) {
-				$this->delay_type = 'preload';
 			}
 
 			if ($this->delay_type === 'onload') {
@@ -246,6 +251,6 @@ class Stylesheet extends Asset
 	 */
 	public function is_google_fonts()
 	{
-		return stripos($this->url, 'fonts.googleapis.com/css') !== false;
+		return $this->is_google_fonts;
 	}
 }

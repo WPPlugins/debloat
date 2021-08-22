@@ -74,18 +74,15 @@ class FileCache
 	 */
 	protected function get_file_name($id)
 	{
-		// Get a local path if a valid URL was provided. Remote can't be cached.
-		// @todo allow remote caching.
+		// Get a local path if a valid URL was provided. Remote URLs also work.
 		$file = $this->fs->url_to_local($id);
 		if (!$file) {
-			return false;
+			// Remote here.
 		}
-
-		$extension = pathinfo($file, PATHINFO_EXTENSION);
 
 		// MD5 on the id as it's likely to be a URL that can has a changing query string.
 		$hash = md5($id);
-		return $hash . ".{$extension}";
+		return $hash . '.' . $this->get_cache_type($file ?: $id);
 	}
 
 
@@ -101,11 +98,11 @@ class FileCache
 		if (!$content) {
 			return false;
 		}
-
+		
 		// Ensure path exists.
 		$path = $this->get_cache_path($id);
 		$this->fs->mkdir_p($path);
-
+		
 		$file = $path . $this->get_file_name($id);
 		if ($this->fs->put_contents($file, $content)) {
 			return $file;
@@ -132,7 +129,7 @@ class FileCache
 	/**
 	 * Get the type of cache group based on file extension.
 	 *
-	 * @param string $id  File path or name.
+	 * @param string $id  File path or name. URLs fine too.
 	 * @return string
 	 */
 	protected function get_cache_type(string $file)

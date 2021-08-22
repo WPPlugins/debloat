@@ -54,24 +54,34 @@ class OptimizeCss
 		$has_gfonts   = false;
 		$replacements = [];
 
+		/** @var Stylesheet $sheet */
 		foreach ($this->stylesheets as $sheet) {
+			$replacement = '';
 
 			// Optimizations such as min and inline.
 			$this->optimize($sheet);
 
-			// Get the rendered stylesheet to replace original with.
-			$replacement = $sheet->render();
+			if (Plugin::options()->optimize_gfonts && $sheet->is_google_fonts()) {
+				$replacement = Plugin::google_fonts()->do_render($sheet);
+				$has_gfonts = true;
+			}
+			
+			if (!$replacement) {
+				// Get the rendered stylesheet to replace original with.
+				$replacement = $sheet->render();
+			}
+
 			if ($replacement) {
 				// Util\debug_log('Replacing: ' . print_r($sheet, true));
-				$replacements[$sheet->url] = $replacement;
+				$replacements[$sheet->orig_url] = $replacement;
 
 				if ($sheet->has_delay()) {
 					$has_delayed = true;
 
 					// onload and preload type doesn't need prefetch; both use a non-JS method.
-                    if (!in_array($sheet->delay_type, ['onload', 'preload'])) {
-                        Plugin::delay_load()->add_preload($sheet);
-                    }
+					if (!in_array($sheet->delay_type, ['onload', 'preload'])) {
+						Plugin::delay_load()->add_preload($sheet);
+					}
 				}
 			}
 
@@ -88,22 +98,22 @@ class OptimizeCss
 		/**
 		 * Make stylesheet replacements, if any. Slightly more efficient in one go.
 		 */
-        if ($replacements) {
-            $urls = array_map('preg_quote', array_keys($replacements));
+		if ($replacements) {
+			$urls = array_map('preg_quote', array_keys($replacements));
 
 			// Using callback to prevent issues with backreferences such as $1 or \0 in replacement string.
-            $this->html =  preg_replace_callback(
-                '#<link[^>]*href=(?:"|\'|)('. implode('|', $urls) .')(?:"|\'|\s)[^>]*>#Usi',
-                function ($match) use ($replacements) {
-                    if (!empty($replacements[ $match[1] ])) {
-                        return $replacements[ $match[1] ];
-                    }
+			$this->html =  preg_replace_callback(
+				'#<link[^>]*href=(?:"|\'|)('. implode('|', $urls) .')(?:"|\'|\s)[^>]*>#Usi',
+				function ($match) use ($replacements) {
+					if (!empty($replacements[ $match[1] ])) {
+						return $replacements[ $match[1] ];
+					}
 
-                    return $match[0];
-                },
-                $this->html
-            );
-        }
+					return $match[0];
+				},
+				$this->html
+			);
+		}
 		
 		if ($has_delayed) {
 			Plugin::delay_load()->enable(
@@ -113,7 +123,7 @@ class OptimizeCss
 
 		if ($has_gfonts) {
 			Plugin::google_fonts()->enable();
-			$this->html = Plugin::google_fonts()->add_hints($this->html);
+			$this->html = Plugin::google_fonts()->render_in_dom($this->html);
 		}
 		
 		return $this->html;
@@ -135,12 +145,23 @@ class OptimizeCss
 		$sheet->delay_type = 'onload';
 		$sheet->set_render('delay');
 
+		// Should the sheet be minified.
+		$minify = Plugin::options()->optimize_css_minify;
+
 		// For inline CSS, minification is enforced.
 		if (Plugin::options()->optimize_css_to_inline) {
-			Plugin::options()->optimize_css_minify = true;
+			$minify = true;
 		}
 
-		if (Plugin::options()->optimize_css_minify) {
+		// Will optimize if it's a google font. Note: Has to be done before minify.
+		Plugin::google_fonts()->optimize($sheet);
+
+		// Google Fonts inline also relies on minification.
+		if ($sheet->is_google_fonts() && Plugin::options()->optimize_gfonts_inline) {
+			$minify = true;
+		}
+
+		if ($minify) {
 			$minifier = new Minifier($sheet);
 			$minifier->process();
 		}
@@ -156,8 +177,8 @@ class OptimizeCss
 			
 			// If we have content by now.
 			if ($sheet->content) {
-                $sheet->set_render('inline');
-            }
+				$sheet->set_render('inline');
+			}
 		}
 	}
 

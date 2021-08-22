@@ -47,46 +47,62 @@ class OptionsData
 			'default' => 0,
 		];
 		$options[] = [
-				'id'      => 'optimize_css_to_inline',
-				'name'    => esc_html__('Inline Optimized CSS', 'debloat'),
-				'desc'    => esc_html__('Inline the CSS to prevent flash of unstyled content. Highly recommended.', 'debloat'),
-				'type'    => 'checkbox',
-				'default' => 1,
-				'attributes' => ['data-conditional-id' => 'optimize_css'],
-			];
+			'id'      => 'optimize_css_to_inline',
+			'name'    => esc_html__('Inline Optimized CSS', 'debloat'),
+			'desc'    => esc_html__('Inline the CSS to prevent flash of unstyled content. Highly recommended.', 'debloat'),
+			'type'    => 'checkbox',
+			'default' => 1,
+			'attributes' => ['data-conditional-id' => 'optimize_css'],
+		];
 		$options[] = [
-				'id'      => 'optimize_css_minify',
-				'name'    => esc_html__('Minify CSS', 'debloat'),
-				'desc'    => esc_html__('Minify CSS to reduced the CSS size.', 'debloat'),
-				'type'    => 'checkbox',
-				'default' => 1,
-				'attributes' => ['data-conditional-id' => 'optimize_css'],
-			];
+			'id'      => 'optimize_gfonts_inline',
+			'name'    => esc_html__('Inline Google Fonts CSS', 'debloat'),
+			'desc'    => esc_html__('Inline the Google Fonts CSS for a big boost on FCP and slight on LCP on mobile. Highly recommended.', 'debloat'),
+			'type'    => 'checkbox',
+			'default' => 1,
+			'attributes' => ['data-conditional-id' => 'optimize_css'],
+		];
 		$options[] = [
-				'id'      => 'optimize_css_excludes',
-				'name'    => esc_html__('Exclude Styles', 'debloat'),
-				'desc'    =>
-					esc_html__('Enter one per line to exclude certain CSS files from this optimizations. Examples:', 'debloat')
-					. ' <code>id:my-css-id</code>
-					<br /><code>wp-content/themes/my-theme/style.css</code>
-					<br /><code>wp-content/themes/my-theme*</code>
-					',
-				'type'    => 'textarea_small',
-				'default' => '',
-				'attributes' => ['data-conditional-id' => 'optimize_css'],
-			];
-			$options[] = [
-				'id'      => 'integrations_css',
-				'name'    => esc_html__('Enable Plugin Integrations', 'debloat'),
-				'desc'    => esc_html__('Special pre-made rules for CSS, specific to plugins, are applied if enabled.', 'debloat'),
-				'type'    => 'multicheck_inline',
-				'options' => [
-					'elementor' => 'Elementor',
-					'wpbakery'  => 'WPBakery Page Builder',
-				],
-				'default'    => ['elementor', 'wpbakery'],
-				'select_all_button' => false,
-			];
+			'id'      => 'optimize_css_minify',
+			'name'    => esc_html__('Minify CSS', 'debloat'),
+			'desc'    => esc_html__('Minify CSS to reduced the CSS size.', 'debloat'),
+			'type'    => 'checkbox',
+			'default' => 1,
+			'attributes' => ['data-conditional-id' => 'optimize_css'],
+		];
+		$options[] = [
+			'id'      => 'optimize_css_excludes',
+			'name'    => esc_html__('Exclude Styles', 'debloat'),
+			'desc'    =>
+				esc_html__('Enter one per line to exclude certain CSS files from this optimizations. Examples:', 'debloat')
+				. ' <code>id:my-css-id</code>
+				<br /><code>wp-content/themes/my-theme/style.css</code>
+				<br /><code>wp-content/themes/my-theme*</code>
+				',
+			'type'    => 'textarea_small',
+			'default' => '',
+			'attributes' => ['data-conditional-id' => 'optimize_css'],
+		];
+		$options[] = [
+			'id'      => 'integrations_css',
+			'name'    => esc_html__('Enable Plugin Integrations', 'debloat'),
+			'desc'    => esc_html__('Special pre-made rules for CSS, specific to plugins, are applied if enabled.', 'debloat'),
+			'type'    => 'multicheck_inline',
+			'options' => [
+				'elementor' => 'Elementor',
+				'wpbakery'  => 'WPBakery Page Builder',
+			],
+			'default'    => ['elementor', 'wpbakery'],
+			'select_all_button' => false,
+		];
+
+		$options[] = [
+			'id'      => 'optimize_gfonts',
+			'name'    => esc_html__('Optimize Google Fonts', 'debloat'),
+			'desc'    => esc_html__('Add preconnect hints and add display swap for Google Fonts.', 'debloat'),
+			'type'    => 'checkbox',
+			'default' => 1,
+		];
 
 		$options[] = [
 			'name'    => esc_html__('Optimize CSS: Remove Unused', 'debloat'),

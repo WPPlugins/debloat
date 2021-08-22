@@ -284,9 +284,7 @@ class Sanitizer
 	 * @return void
 	 */
 	protected function process_allowed_selectors()
-	{
-		echo $this->sheet->id;
-		
+	{		
 		foreach ($this->allow_selectors as $key => $value) {
 
 			// Check if selector rule valid for current sheet.

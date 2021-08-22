@@ -55,15 +55,14 @@ class Minifier
 
 		$file = Plugin::file_cache()->get_url($this->asset->url);
 		if (!$file) {
-			
 			$minify = $this->minify();
 			if (!$minify) {
 				return;
 			}
-
+			
 			// For CSS assets, convert URLs to fully qualified.
 			$this->maybe_convert_urls();
-
+			
 			if (!Plugin::file_cache()->set($this->asset->url, $this->asset->content)) {
 				return;
 			}
@@ -82,13 +81,24 @@ class Minifier
 	 */
 	public function minify()
 	{
-		$source_file = Plugin::file_system()->url_to_local($this->asset->url);
-		if (!$source_file) {
-			return false;
-		}
+		// We support google fonts remote fetch.
+		if (
+			Plugin::options()->optimize_gfonts_inline && 
+			$this->asset instanceof Stylesheet && 
+			$this->asset->is_google_fonts()
+		) {
+			$this->fetch_remote_content();
+		
+		} else {
+			// We minify and cache local source only for now.
+			$source_file = Plugin::file_system()->url_to_local($this->asset->url);
+			if (!$source_file) {
+				return false;
+			}
 
-		$source = Plugin::file_system()->get_contents($source_file);
-		$this->asset->content = $source;
+			$source = Plugin::file_system()->get_contents($source_file);
+			$this->asset->content = $source;
+		}
 
 		/**
 		 * We want a cached file with source data whether existing is minified or not - as 
@@ -97,8 +107,8 @@ class Minifier
 		 * For JS, caching the already min files also serves the purpose of not testing them
 		 * again, unnecessarily.
 		 */
-		if ($this->is_content_minified($source)) {
-			return $source;
+		if ($this->is_content_minified()) {
+			return $this->asset->content;
 		}
 
 		Util\debug_log('Minifying: ' . $this->asset->url);
@@ -111,15 +121,15 @@ class Minifier
 				return false;
 			}
 
-			$minifier = new Minify\JS($source);
+			$minifier = new Minify\JS($this->asset->content);
 			$this->asset->content = $minifier->minify();
 
 		} else {
 
-            // CSS minifier. Set content and convert urls.
-            $minifier = new Minify\CSS($source_file);
-            $this->asset->content = $minifier->minify();
-        }
+			// CSS minifier. Set content and convert urls.
+			$minifier = new Minify\CSS($this->asset->content);
+			$this->asset->content = $minifier->minify();
+		}
 		
 		return $this->asset->content;
 	}
@@ -144,12 +154,34 @@ class Minifier
 	}
 
 	/**
+	 * Get remote asset content and add to asset content.
+	 *
+	 * @return void
+	 */
+	public function fetch_remote_content()
+	{
+		$request = wp_remote_get($this->asset->url, [
+			'timeout' => 5,
+			// For google fonts mainly.
+			'user-agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.159 Safari/537.36',
+		]);
+
+		if (is_wp_error($request) || empty($request['body'])) {
+			return;
+		}
+
+		$this->asset->content = $request['body'];
+	}
+
+	/**
 	 * Check if provided content is already minified.
 	 *
 	 * @return boolean
 	 */
-	public function is_content_minified($content)
+	public function is_content_minified($content = '')
 	{
+		$content = $content ?: $this->asset->content;
+
 		// Already minified asset.
 		if (preg_match('/[\-\.]min\.(js|css)/', $this->asset->url)) {
 			return true;
