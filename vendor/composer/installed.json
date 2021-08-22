@@ -1,6 +1,39 @@
 {
     "packages": [
         {
+            "name": "ampproject/php-css-parser-install-plugin",
+            "version": "dev-main",
+            "version_normalized": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "./php-css-parser-install-composer-plugin",
+                "reference": "ed89dbc5de10f6ed5339ed00a03fad952515bb64"
+            },
+            "require": {
+                "composer-plugin-api": "^2.0"
+            },
+            "require-dev": {
+                "composer/composer": "^2.0"
+            },
+            "type": "composer-plugin",
+            "extra": {
+                "class": "AmpProject\\AmpWP\\PhpCssParserInstall\\Plugin"
+            },
+            "installation-source": "dist",
+            "autoload": {
+                "psr-4": {
+                    "AmpProject\\AmpWP\\PhpCssParserInstall\\": "./src"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "transport-options": {
+                "relative": true
+            },
+            "install-path": "../ampproject/php-css-parser-install-plugin"
+        },
+        {
             "name": "cmb2/cmb2",
             "version": "dev-develop",
             "version_normalized": "dev-develop",
@@ -412,23 +445,26 @@
                 "shasum": ""
             },
             "require": {
-                "ext-iconv": "*",
-                "php": ">=5.6.20"
+                "php": ">=5.3.2"
             },
             "require-dev": {
                 "codacy/coverage": "^1.4",
                 "phpunit/phpunit": "^4.8.36"
             },
-            "suggest": {
-                "ext-mbstring": "for parsing UTF-8 CSS"
-            },
             "time": "2021-08-01T19:34:12+00:00",
             "default-branch": true,
             "type": "library",
+            "extra": {
+                "patches_applied": {
+                    "1. Add additional validation for size unit <https://github.com/sabberworm/PHP-CSS-Parser/pull/193>": "https://github.com/sabberworm/PHP-CSS-Parser/compare/3bc5ded67d77a52b81608cfc97f23b1bb0678e2f%5E...468da3441945e9c1bf402a3340b1d8326723f7d9.patch",
+                    "2. Validate name-start code points for identifier <https://github.com/sabberworm/PHP-CSS-Parser/pull/185>": "https://github.com/sabberworm/PHP-CSS-Parser/compare/d42b64793f2edaffeb663c63e9de79069cdc0831%5E...113df5d55e94e21c6402021dfa959924941d4c29.patch",
+                    "3. Fix parsing CSS selectors which contain commas <https://github.com/westonruter/PHP-CSS-Parser/pull/1>": "https://github.com/westonruter/PHP-CSS-Parser/compare/master...10a2501c119abafced3e4014aa3c0a3453a86f67.patch"
+                }
+            },
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "Sabberworm\\CSS\\": "src/"
+                    "Sabberworm\\CSS\\": "lib/Sabberworm/CSS/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -454,6 +490,10 @@
             "install-path": "../sabberworm/php-css-parser"
         }
     ],
-    "dev": false,
-    "dev-package-names": []
+    "dev": true,
+    "dev-package-names": [
+        "ampproject/php-css-parser-install-plugin",
+        "composer/installers",
+        "cweagans/composer-patches"
+    ]
 }

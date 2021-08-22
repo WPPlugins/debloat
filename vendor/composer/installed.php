@@ -1,23 +1,32 @@
 <?php return array(
     'root' => array(
-        'pretty_version' => '1.1.0',
-        'version' => '1.1.0.0',
+        'pretty_version' => '1.1.1',
+        'version' => '1.1.1.0',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => 'dd8ee6548d53cd19d04cbf0b8c46793ec6891215',
+        'reference' => 'eae9351c1dc1aab17edc19f9f7b46e9a785fed83',
         'name' => '__root__',
-        'dev' => false,
+        'dev' => true,
     ),
     'versions' => array(
         '__root__' => array(
-            'pretty_version' => '1.1.0',
-            'version' => '1.1.0.0',
+            'pretty_version' => '1.1.1',
+            'version' => '1.1.1.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => 'dd8ee6548d53cd19d04cbf0b8c46793ec6891215',
+            'reference' => 'eae9351c1dc1aab17edc19f9f7b46e9a785fed83',
             'dev_requirement' => false,
+        ),
+        'ampproject/php-css-parser-install-plugin' => array(
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'type' => 'composer-plugin',
+            'install_path' => __DIR__ . '/../ampproject/php-css-parser-install-plugin',
+            'aliases' => array(),
+            'reference' => 'ed89dbc5de10f6ed5339ed00a03fad952515bb64',
+            'dev_requirement' => true,
         ),
         'cmb2/cmb2' => array(
             'pretty_version' => 'dev-develop',
@@ -37,7 +46,7 @@
             'install_path' => __DIR__ . '/./installers',
             'aliases' => array(),
             'reference' => 'ae03311f45dfe194412081526be2e003960df74b',
-            'dev_requirement' => false,
+            'dev_requirement' => true,
         ),
         'cweagans/composer-patches' => array(
             'pretty_version' => '1.7.0',
@@ -46,7 +55,7 @@
             'install_path' => __DIR__ . '/../cweagans/composer-patches',
             'aliases' => array(),
             'reference' => 'ae02121445ad75f4eaff800cc532b5e6233e2ddf',
-            'dev_requirement' => false,
+            'dev_requirement' => true,
         ),
         'matthiasmullie/minify' => array(
             'pretty_version' => 'dev-master',
@@ -69,7 +78,7 @@
             'dev_requirement' => false,
         ),
         'roundcube/plugin-installer' => array(
-            'dev_requirement' => false,
+            'dev_requirement' => true,
             'replaced' => array(
                 0 => '*',
             ),
@@ -86,7 +95,7 @@
             'dev_requirement' => false,
         ),
         'shama/baton' => array(
-            'dev_requirement' => false,
+            'dev_requirement' => true,
             'replaced' => array(
                 0 => '*',
             ),
