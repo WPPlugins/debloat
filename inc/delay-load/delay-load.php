@@ -162,7 +162,8 @@ class DelayLoad
 		 */
 		$configs = [
 			'cssDelayType' => Plugin::options()->delay_css_type,
-			'jsDelayType'  => Plugin::options()->delay_js_type
+			'jsDelayType'  => Plugin::options()->delay_js_type,
+			'jsDelayMax'   => Plugin::options()->delay_js_max
 		];
 
 		$js = sprintf(

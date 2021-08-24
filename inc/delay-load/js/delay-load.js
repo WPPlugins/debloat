@@ -6,22 +6,22 @@
 "use strict";
 
 (() => {
-    const t = window.debloatConfig || {};
+    const r = window.debloatConfig || {};
     const s = true;
-    let r = [];
-    const c = {
+    let c = [];
+    const d = {
         HTMLDocument: document.addEventListener.bind(document),
         Window: window.addEventListener.bind(window)
     };
     const n = {};
     let a;
     let o = false;
-    let d = false;
     let i = false;
     let l = false;
+    let u = false;
     let e = false;
-    let u = [];
     let f = [];
+    let t = [];
     function m() {
         h();
         w();
@@ -29,49 +29,53 @@
         document.addEventListener("debloat-load-js", () => h(true));
     }
     function h(e) {
-        u = [ ...document.querySelectorAll("script[data-debloat-delay]") ];
-        if (u.length) {
+        f = [ ...document.querySelectorAll("script[data-debloat-delay]") ];
+        if (f.length) {
             E();
             y("js", e);
         }
     }
     function w(e) {
-        f = [ ...document.querySelectorAll("link[data-debloat-delay]") ];
-        if (f.length) {
+        t = [ ...document.querySelectorAll("link[data-debloat-delay]") ];
+        if (t.length) {
             y("css", e);
         }
     }
-    function y(n, e) {
-        n = n || "js";
-        const o = e ? "onload" : t[n + "DelayType"] || "onload";
-        const a = n === "js" ? p : g;
-        if (n === "js") {
-            e || o === "onload" ? v() : O(v);
+    function y(t, n) {
+        t = t || "js";
+        const o = n ? "onload" : r[t + "DelayType"] || "onload";
+        const a = t === "js" ? p : g;
+        if (t === "js") {
+            n || o === "onload" ? v() : D(v);
         }
         switch (o) {
           case "onload":
-            O(() => a(e));
+            D(() => a(n));
             break;
 
           case "interact":
-            let t = false;
+            let e = false;
             const s = [ "mousemove", "mousedown", "keydown", "touchstart", "wheel" ];
+            const c = () => {
+                if (e) {
+                    return;
+                }
+                e = true;
+                t === "js" ? O(() => setTimeout(a, 2)) : a();
+            };
             s.forEach(e => {
-                document.addEventListener(e, () => {
-                    if (t) {
-                        return;
-                    }
-                    t = true;
-                    n === "js" ? D(() => setTimeout(a, 2)) : a();
-                }, {
+                document.addEventListener(e, c, {
                     passive: true,
                     once: true
                 });
             });
+            if (t === "js" && r.jsDelayMax) {
+                O(() => setTimeout(c, r.jsDelayMax * 1e3));
+            }
             break;
 
           case "custom-delay":
-            O(() => {
+            D(() => {
                 const e = parseInt(element.dataset.customDelay) * 1e3;
                 setTimeout(a, e);
             });
@@ -79,12 +83,12 @@
         }
     }
     function g() {
-        f.forEach(e => b(e));
+        t.forEach(e => b(e));
     }
     function p(e) {
         v();
         if (!e) {
-            i = true;
+            l = true;
             a = document.readyState;
             let t = "loading";
             Object.defineProperty(document, "readyState", {
@@ -100,11 +104,11 @@
         let t;
         const n = new Promise(e => t = e);
         const o = () => {
-            if (!u.length) {
+            if (!f.length) {
                 t();
                 return;
             }
-            const e = b(u.shift());
+            const e = b(f.shift());
             e.then(o);
         };
         o();
@@ -112,14 +116,14 @@
             console.error(e);
             j();
         });
-        setTimeout(() => !r.length || j(), 45e3);
+        setTimeout(() => !c.length || j(), 45e3);
     }
     function v(o) {
         if (e) {
             return;
         }
         e = true;
-        u.forEach(e => {
+        f.forEach(e => {
             const t = e.src || e.dataset.src;
             if (!t) {
                 return;
@@ -183,7 +187,7 @@
         e("pageshow", window);
         const t = function(e, t, ...n) {
             const o = [ "readystatechange", "DOMContentLoaded", "load", "pageshow" ];
-            if (i && !d && o.includes(e)) {
+            if (l && !i && o.includes(e)) {
                 s && console.log("Adding: ", e, t, n);
                 const a = {
                     event: e,
@@ -191,11 +195,11 @@
                     context: this,
                     args: n
                 };
-                r.push(a);
+                c.push(a);
                 return;
             }
-            if (c[this.constructor.name]) {
-                c[this.constructor.name].call(this, e, t, ...n);
+            if (d[this.constructor.name]) {
+                d[this.constructor.name].call(this, e, t, ...n);
             }
         };
         document.addEventListener = t.bind(document);
@@ -214,37 +218,37 @@
         }
     }
     function j() {
-        if (l) {
+        if (u) {
             return;
         }
-        s && console.log("Firing Load Events", r);
-        l = true;
-        const e = r.filter(e => e.event === "readystatechange");
+        s && console.log("Firing Load Events", c);
+        u = true;
+        const e = c.filter(e => e.event === "readystatechange");
         document.readyState = "interactive";
         e.forEach(e => L(e));
-        for (const t of r) {
+        for (const t of c) {
             t.event === "DOMContentLoaded" && L(t);
         }
-        for (const t of r) {
+        for (const t of c) {
             t.event === "load" && L(t);
         }
-        r = [];
+        c = [];
+        u = false;
+        i = true;
         l = false;
-        d = true;
-        i = false;
-        O(() => {
+        D(() => {
             document.readyState = "complete";
             setTimeout(() => {
                 e.forEach(e => L(e));
             }, 2);
         });
     }
-    function O(e) {
-        const t = a || document.readyState;
-        t === "complete" ? e() : c.Window("load", () => e());
-    }
     function D(e) {
-        document.readyState !== "loading" ? e() : c.Window("DOMContentLoaded", () => e());
+        const t = a || document.readyState;
+        t === "complete" ? e() : d.Window("load", () => e());
+    }
+    function O(e) {
+        document.readyState !== "loading" ? e() : d.Window("DOMContentLoaded", () => e());
     }
     m();
 })();

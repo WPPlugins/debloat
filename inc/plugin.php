@@ -22,7 +22,7 @@ class Plugin
 	/**
 	 * Plugin version
 	 */
-	const VERSION = '1.1.2';
+	const VERSION = '1.1.3';
 
 	public static $instance;
 

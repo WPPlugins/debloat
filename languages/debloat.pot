@@ -245,7 +245,7 @@ msgstr ""
 msgid "Delay JS execution till HTML is laoded to fix Render-Blocking JS issues. "
 msgstr ""
 
-#: inc/admin/options-data.php:291, inc/admin/options-data.php:372
+#: inc/admin/options-data.php:291, inc/admin/options-data.php:385
 msgid "Exclude Scripts"
 msgstr ""
 
@@ -278,37 +278,45 @@ msgid "Delay execution of the targeted JS files until user interaction."
 msgstr ""
 
 #: inc/admin/options-data.php:339
-msgid "Delay All Scripts"
+msgid "Maximum Delay (in seconds)"
 msgstr ""
 
 #: inc/admin/options-data.php:340
+msgid "Max seconds to wait for interaction until delayed JS is loaded anyways."
+msgstr ""
+
+#: inc/admin/options-data.php:352
+msgid "Delay All Scripts"
+msgstr ""
+
+#: inc/admin/options-data.php:353
 msgid "CAREFUL. Delays all JS files. Its better to target scripts manually below. If there are scripts that setup sliders/carousels, animations, or other similar things, these won't be setup until the first user interaction."
 msgstr ""
 
-#: inc/admin/options-data.php:348
+#: inc/admin/options-data.php:361
 msgid "Target Scripts"
 msgstr ""
 
-#: inc/admin/options-data.php:350
+#: inc/admin/options-data.php:363
 msgid "Will delay from these scripts. You may use an ID, part of the URL, or any code for inline scripts. One per line. Examples:"
 msgstr ""
 
-#: inc/admin/options-data.php:374
+#: inc/admin/options-data.php:387
 msgid "Enter one per line to exclude certain scripts from this optimizations. Examples:"
 msgstr ""
 
-#: inc/admin/options-data.php:386
+#: inc/admin/options-data.php:399
 msgid "Delay Google Ads"
 msgstr ""
 
-#: inc/admin/options-data.php:387
+#: inc/admin/options-data.php:400
 msgid "Delay Google Adsense until first interaction. Note: This may not be ideal if you have ads that are in header."
 msgstr ""
 
-#: inc/admin/options-data.php:401
+#: inc/admin/options-data.php:414
 msgid "Disable for Admins"
 msgstr ""
 
-#: inc/admin/options-data.php:402
+#: inc/admin/options-data.php:415
 msgid "Disable processing for logged in admin users or any user with capability \"manage_options\". (Useful if using a pagebuilder that conflicts)"
 msgstr ""

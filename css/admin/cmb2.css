@@ -7,6 +7,10 @@
 	padding-top: 5px !important;
 }
 
+.sphere-cmb2-wrap .cmb2-metabox-description {
+	font-size: 13px;
+}
+
 .sphere-cmb2-wrap label > .cmb2-metabox-description {
 	font-size: 13px;
 	font-style: normal;

@@ -335,6 +335,19 @@ class OptionsData
 		];
 
 		$options[] = [
+			'id'      => 'delay_js_max',
+			'name'    => esc_html__('Maximum Delay (in seconds)', 'debloat'),
+			'desc'    => esc_html__('Max seconds to wait for interaction until delayed JS is loaded anyways.', 'debloat'),
+			'type'    => 'text_small',
+			'default' => '',
+			'attributes' => [
+				'type' => 'number',
+				'min'  => 0,
+				'data-conditional-id' => 'delay_js'
+			],
+		];
+
+		$options[] = [
 			'id'      => 'delay_js_all',
 			'name'    => esc_html__('Delay All Scripts', 'debloat'),
 			'desc'    => esc_html__('CAREFUL. Delays all JS files. Its better to target scripts manually below. If there are scripts that setup sliders/carousels, animations, or other similar things, these won\'t be setup until the first user interaction.', 'debloat'),
