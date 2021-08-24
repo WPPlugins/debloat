@@ -59,7 +59,12 @@ class Process
 
 				// Can't go in should_process() as that's too early.
 				if (function_exists('\amp_is_request') && \amp_is_request()) {
-					return;
+					return false;
+				}
+
+				// Shouldn't process feeds.
+				if (is_feed()) {
+					return false;
 				}
 
 				ob_start([$this, 'process_markup']);
@@ -85,6 +90,10 @@ class Process
 	{
 		do_action('debloat/process_markup', $this);
 
+		if (!$this->is_valid_markup($html)) {
+			return $html;
+		}
+
 		if ($this->should_optimize_css()) {
 			$dom      = $this->get_dom($html);
 			$optimize = new OptimizeCss($dom, $html);
@@ -105,6 +114,15 @@ class Process
 		}
 
 		return $html;
+	}
+
+	public function is_valid_markup($html)
+	{
+		if (stripos($html, '<html') === false) {
+			return false;
+		}
+
+		return true;
 	}
 
 	/**
