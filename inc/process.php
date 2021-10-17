@@ -62,8 +62,8 @@ class Process
 					return false;
 				}
 
-				// Shouldn't process feeds.
-				if (is_feed()) {
+				// Shouldn't process feeds or embeds (iframe).
+				if (\is_feed() || \is_embed()) {
 					return false;
 				}
 
@@ -94,6 +94,8 @@ class Process
 			return $html;
 		}
 
+		$dom = null;
+		
 		if ($this->should_optimize_css()) {
 			$dom      = $this->get_dom($html);
 			$optimize = new OptimizeCss($dom, $html);

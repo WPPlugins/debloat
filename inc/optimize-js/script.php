@@ -195,7 +195,7 @@ class Script extends Asset
 		// Inline script with content.
 		elseif ($this->content) {
 
-			if ($this->attrs['type']) {
+			if (!empty($this->attrs['type'])) {
 				$this->attrs['data-type'] = $this->attrs['type'];
 			}
 
