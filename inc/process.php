@@ -56,14 +56,17 @@ class Process
 			 * Note: Autoptimize starts at priority 2 so we use 3 to process BEFORE AO.
 			 */
 			add_action('template_redirect', function() {
+				if (!apply_filters('debloat/should_process', true)) {
+					return false;
+				}
 
 				// Can't go in should_process() as that's too early.
 				if (function_exists('\amp_is_request') && \amp_is_request()) {
 					return false;
 				}
 
-				// Shouldn't process feeds or embeds (iframe).
-				if (\is_feed() || \is_embed()) {
+				// Shouldn't process feeds, embeds (iframe), or robots.txt request.
+				if (\is_feed() || \is_embed() || \is_robots()) {
 					return false;
 				}
 

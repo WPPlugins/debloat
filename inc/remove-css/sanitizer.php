@@ -100,7 +100,10 @@ class Sanitizer
 			}
 
 			$url = $value->getURL()->getString();
-			if (substr($url, 0, 5) === 'data:') {
+			// if (substr($url, 0, 5) === 'data:') {
+			// 	continue;
+			// }
+			if (preg_match('/^(https?|data):/', $url)) {
 				continue;
 			}
 

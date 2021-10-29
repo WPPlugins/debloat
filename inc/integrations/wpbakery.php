@@ -163,7 +163,7 @@ class Wpbakery
 	}
 
 	/**
-	 * Special rules related to Delay JS when Elementor is active.
+	 * Special rules related to Delay JS when WPBakery is active.
 	 * 
 	 * @return void
 	 */
