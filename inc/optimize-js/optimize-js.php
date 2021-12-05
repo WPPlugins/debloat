@@ -150,7 +150,9 @@ class OptimizeJs
 			$script = Script::from_tag($script);
 			if ($script) {
 				$script->deps = $this->enqueues[$script->id]->deps ?? [];
-				$this->scripts[$script->id] = $script;
+
+				// Note: There can be multiple scripts with same URL or id. So we don't use $script->id.
+				$this->scripts[] = $script;
 
 				// Inline script has jQuery content? Ensure dependency.
 				if (

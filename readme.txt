@@ -4,7 +4,7 @@ Tags: speed, performance, uncss, optimize
 Requires at least: 5.0
 Tested up to: 5.8
 Requires PHP: 7.1
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ WARNING: It's an Advanced speed optimization plugin that's meant for power users
 3. Clear all caches from any cache plugin you may have active.
 
 == Changelog ==
+
+= 1.1.6 =
+* Fixed: Delay/defer only replacing one instance with duplicated <script> tags of the same URL and id.
 
 = 1.1.5 =
 * Added: New filter debloat/should_process.
