@@ -1,4 +1,4 @@
-# Copyright (C) 2021 debloat
+# Copyright (C) 2022 debloat
 # This file is distributed under the same license as the debloat package.
 msgid ""
 msgstr ""
@@ -129,7 +129,7 @@ msgstr ""
 msgid "Enter one per line to exclude certain CSS files from this optimizations. Examples:"
 msgstr ""
 
-#: inc/admin/options-data.php:88, inc/admin/options-data.php:308
+#: inc/admin/options-data.php:88, inc/admin/options-data.php:322
 msgid "Enable Plugin Integrations"
 msgstr ""
 
@@ -242,10 +242,10 @@ msgid "Defer Javascript"
 msgstr ""
 
 #: inc/admin/options-data.php:284
-msgid "Delay JS execution till HTML is laoded to fix Render-Blocking JS issues. "
+msgid "Delay JS execution till HTML is loaded to fix Render-Blocking JS issues."
 msgstr ""
 
-#: inc/admin/options-data.php:291, inc/admin/options-data.php:385
+#: inc/admin/options-data.php:291, inc/admin/options-data.php:399
 msgid "Exclude Scripts"
 msgstr ""
 
@@ -254,69 +254,85 @@ msgid "Enter one per line to exclude certain JS files from being deferred."
 msgstr ""
 
 #: inc/admin/options-data.php:300
+msgid "Defer Inline JS"
+msgstr ""
+
+#: inc/admin/options-data.php:303
+msgid "Defer all inline JS."
+msgstr ""
+
+#: inc/admin/options-data.php:304
+msgid "Note:"
+msgstr ""
+
+#: inc/admin/options-data.php:305
+msgid "Normally not needed. All correct dependent inline scripts are deferred by default. Enable if inline JS not enqueued using WordPress enqueue functions."
+msgstr ""
+
+#: inc/admin/options-data.php:314
 msgid "Minify Javascript"
 msgstr ""
 
-#: inc/admin/options-data.php:301
-msgid "Minify all the deferred or delayed JS file."
-msgstr ""
-
-#: inc/admin/options-data.php:309
-msgid "Special pre-made rules for javascript, specific to plugins, are applied if enabled."
+#: inc/admin/options-data.php:315
+msgid "Minify all the deferred or delayed JS files."
 msgstr ""
 
 #: inc/admin/options-data.php:323
+msgid "Special pre-made rules for javascript, specific to plugins, are applied if enabled."
+msgstr ""
+
+#: inc/admin/options-data.php:337
 msgid "Delay Load JS"
 msgstr ""
 
-#: inc/admin/options-data.php:331
+#: inc/admin/options-data.php:345
 msgid "Delay Javascript"
 msgstr ""
 
-#: inc/admin/options-data.php:332
+#: inc/admin/options-data.php:346
 msgid "Delay execution of the targeted JS files until user interaction."
 msgstr ""
 
-#: inc/admin/options-data.php:339
+#: inc/admin/options-data.php:353
 msgid "Maximum Delay (in seconds)"
 msgstr ""
 
-#: inc/admin/options-data.php:340
+#: inc/admin/options-data.php:354
 msgid "Max seconds to wait for interaction until delayed JS is loaded anyways."
 msgstr ""
 
-#: inc/admin/options-data.php:352
+#: inc/admin/options-data.php:366
 msgid "Delay All Scripts"
 msgstr ""
 
-#: inc/admin/options-data.php:353
+#: inc/admin/options-data.php:367
 msgid "CAREFUL. Delays all JS files. Its better to target scripts manually below. If there are scripts that setup sliders/carousels, animations, or other similar things, these won't be setup until the first user interaction."
 msgstr ""
 
-#: inc/admin/options-data.php:361
+#: inc/admin/options-data.php:375
 msgid "Target Scripts"
 msgstr ""
 
-#: inc/admin/options-data.php:363
+#: inc/admin/options-data.php:377
 msgid "Will delay from these scripts. You may use an ID, part of the URL, or any code for inline scripts. One per line. Examples:"
 msgstr ""
 
-#: inc/admin/options-data.php:387
+#: inc/admin/options-data.php:401
 msgid "Enter one per line to exclude certain scripts from this optimizations. Examples:"
 msgstr ""
 
-#: inc/admin/options-data.php:399
+#: inc/admin/options-data.php:414
 msgid "Delay Google Ads"
 msgstr ""
 
-#: inc/admin/options-data.php:400
+#: inc/admin/options-data.php:415
 msgid "Delay Google Adsense until first interaction. Note: This may not be ideal if you have ads that are in header."
 msgstr ""
 
-#: inc/admin/options-data.php:414
+#: inc/admin/options-data.php:429
 msgid "Disable for Admins"
 msgstr ""
 
-#: inc/admin/options-data.php:415
+#: inc/admin/options-data.php:430
 msgid "Disable processing for logged in admin users or any user with capability \"manage_options\". (Useful if using a pagebuilder that conflicts)"
 msgstr ""

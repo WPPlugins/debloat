@@ -281,7 +281,7 @@ class OptionsData
 		$options[] = [
 			'id'      => 'defer_js',
 			'name'    => esc_html__('Defer Javascript', 'debloat'),
-			'desc'    => esc_html__('Delay JS execution till HTML is laoded to fix Render-Blocking JS issues. ', 'debloat'),
+			'desc'    => esc_html__('Delay JS execution till HTML is loaded to fix Render-Blocking JS issues.', 'debloat'),
 			'type'    => 'checkbox',
 			'default' => 0,
 		];
@@ -296,9 +296,23 @@ class OptionsData
 		];
 
 		$options[] = [
+			'id'      => 'defer_js_inline',
+			'name'    => esc_html__('Defer Inline JS', 'debloat'),
+			'desc'    => sprintf(
+				'%s<p><strong>%s</strong> %s</p>',
+				esc_html__('Defer all inline JS.', 'debloat'),
+				esc_html__('Note:', 'debloat'),
+				esc_html__('Normally not needed. All correct dependent inline scripts are deferred by default. Enable if inline JS not enqueued using WordPress enqueue functions.', 'debloat')
+			),
+			'type'    => 'checkbox',
+			'default' => 0,
+			'attributes' => ['data-conditional-id' => 'defer_js'],
+		];
+
+		$options[] = [
 			'id'      => 'minify_js',
 			'name'    => esc_html__('Minify Javascript', 'debloat'),
-			'desc'    => esc_html__('Minify all the deferred or delayed JS file.', 'debloat'),
+			'desc'    => esc_html__('Minify all the deferred or delayed JS files.', 'debloat'),
 			'type'    => 'checkbox',
 			'default' => 0,
 		];
@@ -388,6 +402,7 @@ class OptionsData
 				. '<code>id:my-js-id</code>
 				<br /><code>my-theme/js-file.js</code>
 				<br /><code>wp-content/themes/my-theme/*</code>: All theme JS files.
+				<br /><code>someStringInJs</code>: Exclude by some text in inline JS tag.
 				',
 			'type'    => 'textarea_small',
 			'default' => '',
@@ -420,7 +435,6 @@ class OptionsData
 
 		return $options;
 	}
-
 
 	public static function get_all()
 	{

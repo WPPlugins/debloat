@@ -1,22 +1,22 @@
 <?php return array(
     'root' => array(
-        'pretty_version' => '1.1.6',
-        'version' => '1.1.6.0',
+        'pretty_version' => '1.1.7',
+        'version' => '1.1.7.0',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => '51ecd33cdfb221e9defa42dcf974f831994dd97f',
+        'reference' => '8bfb016c965ea75dac44eae5acc4933e91b3ee21',
         'name' => '__root__',
         'dev' => true,
     ),
     'versions' => array(
         '__root__' => array(
-            'pretty_version' => '1.1.6',
-            'version' => '1.1.6.0',
+            'pretty_version' => '1.1.7',
+            'version' => '1.1.7.0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => '51ecd33cdfb221e9defa42dcf974f831994dd97f',
+            'reference' => '8bfb016c965ea75dac44eae5acc4933e91b3ee21',
             'dev_requirement' => false,
         ),
         'ampproject/php-css-parser-install-plugin' => array(

@@ -157,7 +157,7 @@ class OptimizeJs
 				// Inline script has jQuery content? Ensure dependency.
 				if (
 					!$script->url && 
-					in_array('jquery-core-js', $script->deps) && 
+					!in_array('jquery-core-js', $script->deps) && 
 					strpos($script->content, 'jQuery') !== false
 				) {
 					$script->deps[] = 'jquery-core-js';
@@ -264,6 +264,10 @@ class OptimizeJs
 
 		// For inline scripts: By default not deferred, unless child of a deferred. 
 		if (!$script->url) {
+			if (Plugin::options()->defer_js_inline) {
+				return true;
+			}
+
 			if ($this->check_dependency($script, $this->done_defer)) {
 				$this->done_defer[$script->id] = true;
 				return true;
