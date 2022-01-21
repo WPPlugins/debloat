@@ -1,7 +1,9 @@
 <?php
 
 namespace Sphere\Debloat\OptimizeCss;
+
 use Sphere\Debloat\Base\Asset;
+use Sphere\Debloat\Util;
 
 /**
  * Value object for stylehseets.
@@ -68,8 +70,10 @@ class Stylesheet extends Asset
 	public function __construct(string $id, string $url)
 	{
 		$this->id = $id;
-		$this->url = $url;
 		$this->orig_url = $url;
+
+		// Cleaned URL.
+		$this->url = html_entity_decode($url);
 
 		if (!$this->id) {
 			$this->id = md5($this->url);
@@ -77,6 +81,26 @@ class Stylesheet extends Asset
 
 		$this->is_google_fonts = stripos($this->url, 'fonts.googleapis.com/css') !== false;
 	}
+
+	/**
+	 * Factory method: Create an instance provided an HTML tag.
+	 *
+	 * @param string $tag
+	 * @return boolean|self
+	 */
+	public static function from_tag(string $tag)
+	{
+        $attrs = Util\parse_attrs($tag);
+
+		if (!isset($attrs['href'])) {
+			return false;
+		}
+
+		$sheet        = new self($attrs['id'] ?? '', $attrs['href']);
+		$sheet->media = $attrs['media'] ?? '';
+
+		return $sheet;
+    }
 
 	public function render()
 	{
@@ -140,6 +164,8 @@ class Stylesheet extends Asset
 			if (!$this->content) {
 				return '';
 			}
+
+			unset($attrs['rel']);
 
 			return sprintf(
 				'<style %1$s>%2$s</style>',

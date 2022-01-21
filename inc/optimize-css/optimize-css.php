@@ -222,23 +222,12 @@ class OptimizeCss
 	{
 		$stylesheets = [];
 
-		$nodes = $this->dom->xpath->query("//link[@rel='stylesheet']");
-		foreach ($nodes as $node) {
-			/** @var \DOMElement $node */
-			$elements[] = $node;
+		// Note: Can't use DOM parser as htmlentities in the URLs will be removed and
+		// replacing won't be possible later.
+		preg_match_all('#<link[^>]*stylesheet[^>]*>#Usi', $this->html, $matches);
 
-			if (!$node->hasAttributes()) {
-				continue;
-			}
-
-			$url = $node->getAttribute('href');
-			if (!$url) {
-				continue;
-			}
-
-			$sheet = new Stylesheet($node->getAttribute('id'), $url);
-			$sheet->media = $node->getAttribute('media');
-
+		foreach ($matches[0] as $sheet) {
+			$sheet = Stylesheet::from_tag($sheet);
 			$stylesheets[] = $sheet;
 		}
 
