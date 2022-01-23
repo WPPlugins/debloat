@@ -2,19 +2,19 @@
 Contributors: asadkn
 Tags: speed, performance, uncss, optimize
 Requires at least: 5.0
-Tested up to: 5.8
+Tested up to: 5.9
 Requires PHP: 7.1
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Remove Unused CSS, Optimize CSS, Optimize JS and speed up your site.
 
 == Description ==
-A plugin for Advanced Users to Optimize CSS Delivery, Remove Unused CSS, Optimize JS Delivery with defer or Delay Load JS. 
+A plugin for Advanced Users to Optimize CSS Delivery, Remove Unused CSS, Optimize Javascript Delivery with defer or delay load JS. 
 The perfect toolkit for improving your Core Web Vitals and overall website performance.
 
-WARNING: It's an Advanced speed optimization plugin that's meant for power users who know what they're doing. 
+WARNING: It's a powerful speed optimization plugin that's meant for power users who know what they're doing. 
 
 **Features:**
 
@@ -33,7 +33,6 @@ WARNING: It's an Advanced speed optimization plugin that's meant for power users
 * Compatible with cache plugins (disable their JS and CSS optimizations).
 * API and hooks for theme & plugin authors.
 
-
 == Installation ==
 
 1. Upload/Install and activate the plugin.
@@ -42,7 +41,7 @@ WARNING: It's an Advanced speed optimization plugin that's meant for power users
 
 == Changelog ==
 
-= 1.1.8 =
+= 1.1.9 =
 * Fixed: Google Fonts inline feature when additional parameters present in URL.
 * Improved: Strip unnecessary rel=stylesheet in inline styles.
 
