@@ -4,7 +4,7 @@ Tags: speed, performance, uncss, optimize
 Requires at least: 5.0
 Tested up to: 5.9
 Requires PHP: 7.1
-Stable tag: 1.1.9
+Stable tag: 1.2.0
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,7 @@ WARNING: It's a powerful speed optimization plugin that's meant for power users 
 * Compatible with cache plugins (disable their JS and CSS optimizations).
 * API and hooks for theme & plugin authors.
 
+
 == Installation ==
 
 1. Upload/Install and activate the plugin.
@@ -40,6 +41,9 @@ WARNING: It's a powerful speed optimization plugin that's meant for power users 
 3. Clear all caches from any cache plugin you may have active.
 
 == Changelog ==
+
+= 1.2.0 =
+* Fixed: Error when malformed link tags with missing href.
 
 = 1.1.9 =
 * Fixed: Google Fonts inline feature when additional parameters present in URL.

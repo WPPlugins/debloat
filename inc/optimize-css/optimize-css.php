@@ -228,7 +228,10 @@ class OptimizeCss
 
 		foreach ($matches[0] as $sheet) {
 			$sheet = Stylesheet::from_tag($sheet);
-			$stylesheets[] = $sheet;
+            
+			if ($sheet) {
+                $stylesheets[] = $sheet;
+            }
 		}
 
 		$this->stylesheets = $stylesheets;
