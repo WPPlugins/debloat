@@ -89,6 +89,17 @@ class Elementor
 				]
 			],
 		];
+		
+		if (is_user_logged_in()) {
+			$this->allow_selectors[] = [
+				'type'  => 'any',
+				'sheet' => 'id:elementor-',
+				'search' => [
+					'#wp-admin-bar*',
+					'*#wpadminbar*',
+				]
+			];
+		}
 
 		if (defined('ELEMENTOR_PRO_VERSION')) {
 			$this->allow_selectors = array_merge($this->allow_selectors, [
@@ -133,7 +144,12 @@ class Elementor
 	public function setup_delay_js()
 	{
 		add_filter('debloat/delay_js_includes', function($include) {
-			$include[] = 'elementor/*';
+			$include[] = 'url:elementor/*';
+		
+			// Admin bar should also be delayed as elementor creates admin bar items later
+			// and the events won't register.
+			$include[] = 'wp-includes/js/admin-bar*.js';
+
 			return $include;
 		});
 	}

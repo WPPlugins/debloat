@@ -222,7 +222,7 @@ class OptimizeCss
 	{
 		$stylesheets = [];
 
-		// Note: Can't use DOM parser as htmlentities in the URLs will be removed and
+		// Note: Can't use DOM parser as html entities in the URLs will be removed and
 		// replacing won't be possible later.
 		preg_match_all('#<link[^>]*stylesheet[^>]*>#Usi', $this->html, $matches);
 

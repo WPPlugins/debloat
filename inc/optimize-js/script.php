@@ -85,6 +85,11 @@ class Script extends Asset
 
 		$script = new self($attrs['id'] ?? '', $attrs['src'] ?? '', $tag);
 
+		// Empty script tag without a URL? Ignore.
+		if (!$script->content && !$script->url) {
+			return false;
+		}
+
 		// Note: We keep 'id' just in case if there was an original id.
 		$script->attrs = \array_diff_key($attrs, array_flip(['src', 'defer', 'async']));
 		
@@ -155,7 +160,7 @@ class Script extends Asset
 	public function process_content()
 	{
 		if (!$this->url) {
-			$this->content = preg_replace('#<script[^>]*>(.+?)</script>\s*$#is', '\\1', $this->orig_html);
+			$this->content = preg_replace('#<script[^>]*>(.*?)</script>\s*$#is', '\\1', $this->orig_html);
 		}
 	}
 

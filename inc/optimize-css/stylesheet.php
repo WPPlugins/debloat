@@ -16,6 +16,13 @@ class Stylesheet extends Asset
 	public $has_cache = false;
 
 	/**
+	 * Specify a different id to use while rendering the script.
+	 *
+	 * @var string
+	 */
+	public $render_id = '';
+
+	/**
 	 * @var string
 	 */
 	public $file;
@@ -60,6 +67,9 @@ class Stylesheet extends Asset
 	 */
 	public $render_string;
 
+	public $original_size = 0;
+	public $new_size = 0;
+
 	/**
 	 * Whether the stylesheet is a google fonts link.
 	 *
@@ -73,13 +83,13 @@ class Stylesheet extends Asset
 		$this->orig_url = $url;
 
 		// Cleaned URL.
-		$this->url = html_entity_decode($url);
+		$this->url = html_entity_decode($url, ENT_COMPAT | ENT_SUBSTITUTE);
 
 		if (!$this->id) {
 			$this->id = md5($this->url);
 		}
 
-		$this->is_google_fonts = stripos($this->url, 'fonts.googleapis.com/css') !== false;
+		$this->is_google_fonts = (bool) preg_match('#^(https?:)?//fonts\.googleapis\.com/css#i', $this->url);
 	}
 
 	/**
@@ -90,9 +100,15 @@ class Stylesheet extends Asset
 	 */
 	public static function from_tag(string $tag)
 	{
-        $attrs = Util\parse_attrs($tag);
+		$attrs = Util\parse_attrs($tag);
+		// $attrs = array_change_key_case($attrs, CASE_LOWER);
 
-		if (!isset($attrs['href'])) {
+		if (empty($attrs['href'])) {
+			return false;
+		}
+
+		// The 'rel' attribute must contain stylesheet.
+		if (empty($attrs['rel']) || strpos($attrs['rel'], 'stylesheet') === false) {
 			return false;
 		}
 
@@ -100,7 +116,7 @@ class Stylesheet extends Asset
 		$sheet->media = $attrs['media'] ?? '';
 
 		return $sheet;
-    }
+	}
 
 	public function render()
 	{
@@ -110,7 +126,7 @@ class Stylesheet extends Asset
 
 		$attrs = [
 			'rel' => 'stylesheet',
-			'id'  => $this->id,
+			'id'  => $this->render_id ?: $this->id,
 		];
 
 		if ($this->media) {
@@ -166,6 +182,10 @@ class Stylesheet extends Asset
 			}
 
 			unset($attrs['rel']);
+
+			if (isset($attrs['media']) && $attrs['media'] === 'all') {
+				unset($attrs['media']);
+			}
 
 			return sprintf(
 				'<style %1$s>%2$s</style>',
@@ -249,7 +269,7 @@ class Stylesheet extends Asset
 				continue;
 			}
 
-			$parsed_url = parse_url($url);
+			$parsed_url = wp_parse_url($url);
 
 			// Skip known host and protocol-relative paths.
 			if (!empty($parsed_url['host']) || empty($parsed_url['path']) || $parsed_url['path'][0] === '/') {

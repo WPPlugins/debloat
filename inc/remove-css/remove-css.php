@@ -78,7 +78,7 @@ class RemoveCss
 			$this->setup_sheet_cache($sheet);
 
 			/**
-			 * Fire up sanitizer to processa and remove unused CSS.
+			 * Fire up sanitizer to process and remove unused CSS.
 			 */
 			$sanitizer = new Sanitizer($sheet, $this->used_markup, $allow_selectors);
 			$sanitized_css = $sanitizer->sanitize();
@@ -89,8 +89,11 @@ class RemoveCss
 
 			if ($sanitized_css) {
 
-				// 'id' is pre-sanitized as it was extracted from HTML.
-				$replacement = "<style id='debloat-{$sheet->id}'>" . $sanitized_css . '</style>';
+				// Pre-render as we'll have to add a delayed css tag as well, if enabled.
+				$sheet->content   = $sanitized_css;
+				$sheet->render_id = 'debloat-' . $sheet->id;
+				$sheet->set_render('inline');
+				$replacement = $sheet->render();
 
 				// Add tags for delayed CSS files.
 				if (Plugin::delay_load()->should_delay_css()) {
@@ -104,9 +107,12 @@ class RemoveCss
 				}
 
 				$sheet->set_render('remove_css', $replacement);
+
+				// Save in parsed css cache if not already saved.
 				$this->save_sheet_cache($sheet);
 			}
 
+			// Free up memory.
 			$sheet->content = '';
 			$sheet->parsed_data = '';
 		}
@@ -119,7 +125,7 @@ class RemoveCss
 		// }, $this->stylesheets);
 
 		$total = array_reduce($this->stylesheets, function($acc, $item) {
-			if (isset($item->original_size)) {
+			if (!empty($item->original_size)) {
 				$acc += ($item->original_size - $item->new_size);
 			}
 			return $acc;

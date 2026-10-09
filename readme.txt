@@ -2,9 +2,9 @@
 Contributors: asadkn
 Tags: speed, performance, uncss, optimize
 Requires at least: 5.0
-Tested up to: 5.9
-Requires PHP: 7.1
-Stable tag: 1.2.0
+Tested up to: 7.1
+Requires PHP: 7.4.1
+Stable tag: 1.4.0
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,40 @@ WARNING: It's a powerful speed optimization plugin that's meant for power users 
 3. Clear all caches from any cache plugin you may have active.
 
 == Changelog ==
+
+= 1.4.0 =
+* Hardened security in several places. 
+* Fixed: Security issue related to Google Fonts inline minify.
+* Fixed: Warning on cache clear on new WordPress versions.
+* Updated: CMB2 to fix several security and PHP 8.2+ issues. 
+* Updated: CSS Parser with support for all the modern CSS of past few years.
+
+= 1.3.0 =
+* Improved: A new performant way to load translations.
+* Fixed: Typos in the translations.
+* Updated: CMB2 dependency to the latest stable release.
+
+= 1.2.8 =
+* Added: Support for a new lazyload from ThemeSphere.
+* Fixed: A harmless PHP Warning.
+
+= 1.2.7 =
+* Improved: Elementor integration delay load rules are relaxed to exclude the new lazyload.
+
+= 1.2.4 =
+* Fixed: Handling of empty or malformed script tags.
+* Fixed: WPBakery and WooCommerce conflict with delay JS on flexslider.
+* Fixed: A rare PHP warning on clearing the cache, including from cache plugins.
+
+= 1.2.3 =
+* Added: Support for media queries when unused CSS is removed.
+* Fixed: PHP warnings on PHP 8.2.
+* Fixed: Parsing complex CSS selectors with commas and several other complex rules.
+* Updated: Sabberworm CSS Parser to 8.4 with patches.
+
+= 1.2.1 =
+* Fixed: A few minor PHP warnings / notices.
+* Improved: Elementor admin bar drop downs should render in delay JS.
 
 = 1.2.0 =
 * Fixed: Error when malformed link tags with missing href.

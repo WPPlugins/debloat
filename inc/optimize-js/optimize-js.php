@@ -16,7 +16,7 @@ class OptimizeJs
 	/**
 	 * @var array
 	 */
-	protected $scripts;
+	protected $scripts = [];
 
 	/**
 	 * Include and exclude scripts for "delay".
@@ -300,6 +300,7 @@ class OptimizeJs
 			'lazysizes.min.js',
 			'lazyLoadOptions',
 			'lazyLoadThumb',
+			'BunyadLazy',
 		];
 
 		/**

@@ -170,6 +170,13 @@ class Wpbakery
 	public function setup_delay_js()
 	{
 		add_filter('debloat/delay_js_includes', function($include) {
+
+			// BUG: WooCommerce uses flexslider but is overwritten by js_composer
+			// so we can't delay all the js_composer JS when on a woocommerce page.
+			if (function_exists('is_woocommerce') && \is_woocommerce()) {
+				return $include;
+			}
+
 			$include[] = 'js_composer/*';
 			return $include;
 		});
